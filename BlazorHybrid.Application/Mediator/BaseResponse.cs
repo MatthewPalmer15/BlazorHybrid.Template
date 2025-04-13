@@ -2,7 +2,6 @@
 
 namespace BlazorHybrid.Application.Mediator;
 
-
 public class BaseResponse(List<RequestError>? errors = null)
 {
     /// <summary>

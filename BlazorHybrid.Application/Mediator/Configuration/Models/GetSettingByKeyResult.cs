@@ -1,4 +1,5 @@
 ﻿namespace BlazorHybrid.Application.Mediator.Configuration.Models;
+
 public class GetSettingByKeyResult
 {
     public Guid Id { get; set; }

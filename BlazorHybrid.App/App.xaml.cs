@@ -1,15 +1,14 @@
-﻿namespace BlazorHybrid.App
-{
-    public partial class App : Microsoft.Maui.Controls.Application
-    {
-        public App()
-        {
-            InitializeComponent();
-        }
+﻿namespace BlazorHybrid.App;
 
-        protected override Window CreateWindow(IActivationState? activationState)
-        {
-            return new Window(new MainPage()) { Title = "BlazorHybrid.App" };
-        }
+public partial class App : Microsoft.Maui.Controls.Application
+{
+    public App()
+    {
+        InitializeComponent();
+    }
+
+    protected override Window CreateWindow(IActivationState? activationState)
+    {
+        return new Window(new MainPage()) { Title = "BlazorHybrid.App" };
     }
 }

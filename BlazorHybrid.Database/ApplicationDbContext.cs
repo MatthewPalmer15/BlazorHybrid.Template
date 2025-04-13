@@ -31,5 +31,4 @@ public class ApplicationDbContext : DbContext, IDbContext
         optionsBuilder.EnableSensitiveDataLogging();
         base.OnConfiguring(optionsBuilder);
     }
-
 }

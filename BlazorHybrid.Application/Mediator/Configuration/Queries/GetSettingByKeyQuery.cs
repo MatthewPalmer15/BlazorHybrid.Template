@@ -28,7 +28,6 @@ public class GetSettingByKeyQuery : IRequest<GetSettingByKeyResult?>
                               Value = s.Value,
                               IsSystemManaged = s.IsSystemManaged
                           }).FirstOrDefaultAsync(cancellationToken);
-
         }
     }
 
