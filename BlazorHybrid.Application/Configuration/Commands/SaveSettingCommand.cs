@@ -1,10 +1,11 @@
-﻿using BlazorHybrid.Database;
+﻿using BlazorHybrid.Application.Mediator;
+using BlazorHybrid.Database;
 using BlazorHybrid.Database.Entities.Configuration;
 using FluentValidation;
 using MediatR;
 using Microsoft.EntityFrameworkCore;
 
-namespace BlazorHybrid.Application.Mediator.Configuration.Commands;
+namespace BlazorHybrid.Application.Configuration.Commands;
 
 public class SaveSettingCommand : IRequest<BaseResponse>
 {
