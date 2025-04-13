@@ -1,6 +1,6 @@
 /** @type {import('tailwindcss').Config} */
 module.exports = {
-    darkMode: 'false',
+    darkMode: 'true',
     purge: ['../Components/**/*.{razor,cshtml}'],
     content: ['../Components/**/*.{razor,cshtml}'],
     theme: {},
