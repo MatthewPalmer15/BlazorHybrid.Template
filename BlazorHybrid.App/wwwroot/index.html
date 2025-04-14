@@ -10,9 +10,8 @@
 	<link rel="icon" href="data:,">
 </head>
 
-<body class="dark">
+<body>
 
-<div class="status-bar-safe-area"></div>
 
 <div id="app">Loading...</div>
 
@@ -23,7 +22,8 @@
 </div>
 
 <script src="_framework/blazor.webview.js" autostart="false"></script>
-
+<script>
+    document.documentElement.classList.add('dark');
+</script>
 </body>
-
 </html>
