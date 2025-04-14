@@ -1,7 +1,7 @@
 ﻿using System.Security.Cryptography;
-using Athena.Core.Internal.Encryption.Providers.Abstract;
+using BlazorHybrid.Infrastructure.Encryption.Providers.Abstract;
 
-namespace Athena.Core.Internal.Encryption.Providers.Concrete;
+namespace BlazorHybrid.Infrastructure.Encryption.Providers.Concrete;
 
 /// <summary>
 ///     Implements the Advanced Encryption Standard (AES) symmetric algorithm.

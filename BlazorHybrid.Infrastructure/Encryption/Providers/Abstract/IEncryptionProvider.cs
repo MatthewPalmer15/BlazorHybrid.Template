@@ -1,4 +1,4 @@
-﻿namespace Athena.Core.Internal.Encryption.Providers.Abstract;
+﻿namespace BlazorHybrid.Infrastructure.Encryption.Providers.Abstract;
 
 /// <summary>
 ///     Provides a mechanism to encrypt and decrypt data.

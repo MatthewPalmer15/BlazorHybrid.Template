@@ -1,6 +1,6 @@
 ﻿using Foundation;
 
-namespace BlazorHybrid.App
+namespace BlazorHybrid.App.Platforms.MacCatalyst
 {
     [Register("AppDelegate")]
     public class AppDelegate : MauiUIApplicationDelegate

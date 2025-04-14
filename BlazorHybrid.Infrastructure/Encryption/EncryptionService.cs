@@ -1,8 +1,8 @@
 ﻿using System.Text;
-using Athena.Core.Internal.Encryption.Providers.Abstract;
-using Athena.Core.Internal.Encryption.Providers.Concrete;
+using BlazorHybrid.Infrastructure.Encryption.Providers.Abstract;
+using BlazorHybrid.Infrastructure.Encryption.Providers.Concrete;
 
-namespace Athena.Core.Services.Encryption;
+namespace BlazorHybrid.Infrastructure.Encryption;
 
 internal class EncryptionService : IEncryptionService
 {

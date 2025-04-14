@@ -1,7 +1,7 @@
 ﻿using ObjCRuntime;
 using UIKit;
 
-namespace BlazorHybrid.App
+namespace BlazorHybrid.App.Platforms.MacCatalyst
 {
     public class Program
     {

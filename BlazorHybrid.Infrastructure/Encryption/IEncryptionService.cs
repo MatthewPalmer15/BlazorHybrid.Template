@@ -1,6 +1,6 @@
-﻿using Athena.Core.Internal.Encryption.Providers.Abstract;
+﻿using BlazorHybrid.Infrastructure.Encryption.Providers.Abstract;
 
-namespace Athena.Core.Services.Encryption;
+namespace BlazorHybrid.Infrastructure.Encryption;
 
 public interface IEncryptionService
 {

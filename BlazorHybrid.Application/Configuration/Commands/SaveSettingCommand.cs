@@ -1,5 +1,4 @@
-﻿using BlazorHybrid.Application.Mediator;
-using BlazorHybrid.Database;
+﻿using BlazorHybrid.Database;
 using BlazorHybrid.Database.Entities.Configuration;
 using FluentValidation;
 using MediatR;

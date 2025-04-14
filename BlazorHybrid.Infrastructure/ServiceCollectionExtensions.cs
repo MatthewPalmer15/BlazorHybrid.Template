@@ -1,4 +1,4 @@
-﻿using Athena.Core.Services.Encryption;
+﻿using BlazorHybrid.Infrastructure.Encryption;
 
 namespace BlazorHybrid.Infrastructure;
 
