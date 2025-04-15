@@ -7,14 +7,16 @@ using BlazorHybrid.Infrastructure.Services.Notification;
 using BlazorHybrid.Infrastructure.Platforms.Android;
 #endif
 
-
 #if WINDOWS
 using BlazorHybrid.Infrastructure.Platforms.Windows;
 #endif
 
-
 #if IOS
 using BlazorHybrid.Infrastructure.Platforms.iOS;
+#endif
+
+#if MACCATALYST
+using BlazorHybrid.Infrastructure.Platforms.MacCatalyst;
 #endif
 
 namespace BlazorHybrid.Infrastructure;
@@ -34,13 +36,16 @@ public static class ServiceCollectionExtensions
 
 
 #if ANDROID
-        services.AddScoped<INotificationManager, NotificationService>();
+        services.AddScoped<INotificationEngine, NotificationEngine>();
 #endif
 #if WINDOWS
-        services.AddScoped<INotificationManager, NotificationService>();
+        services.AddScoped<INotificationEngine, NotificationEngine>();
 #endif
 #if IOS
-        services.AddScoped<INotificationManager, NotificationService>();
+        services.AddScoped<INotificationEngine, NotificationEngine>();
+#endif
+#if MACCATALYST
+        services.AddScoped<INotificationEngine, NotificationEngine>();
 #endif
 
         return services;

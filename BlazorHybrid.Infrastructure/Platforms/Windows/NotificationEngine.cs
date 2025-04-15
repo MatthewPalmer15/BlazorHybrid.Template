@@ -4,7 +4,7 @@ using Windows.UI.Notifications;
 
 namespace BlazorHybrid.Infrastructure.Platforms.Windows;
 
-internal class NotificationService : INotificationManager
+internal class NotificationEngine : INotificationEngine
 {
     public async Task Send(string title, string message)
     {

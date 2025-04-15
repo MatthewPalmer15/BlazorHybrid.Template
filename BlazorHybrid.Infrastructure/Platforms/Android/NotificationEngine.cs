@@ -1,10 +1,10 @@
 ﻿using BlazorHybrid.Infrastructure.Services.Notification;
 using Plugin.LocalNotification;
-using Plugin.LocalNotification.iOSOption;
+using Plugin.LocalNotification.AndroidOption;
 
-namespace BlazorHybrid.Infrastructure.Platforms.iOS;
+namespace BlazorHybrid.Infrastructure.Platforms.Android;
 
-internal class NotificationService : INotificationManager
+internal class NotificationEngine : INotificationEngine
 {
     public async Task Send(string title, string message)
     {
@@ -15,14 +15,18 @@ internal class NotificationService : INotificationManager
         if (!await LocalNotificationCenter.Current.AreNotificationsEnabled(new NotificationPermission
         {
             AskPermission = true,
-            IOS = new iOSNotificationPermission { NotificationAuthorization = iOSAuthorizationOptions.Alert, LocationAuthorization = iOSLocationAuthorization.No }
+            Android = new AndroidNotificationPermission { RequestPermissionToScheduleExactAlarm = true }
         }))
         {
+
             var test = await LocalNotificationCenter.Current.RequestNotificationPermission(new NotificationPermission
             {
                 AskPermission = true,
-                IOS = new iOSNotificationPermission { NotificationAuthorization = iOSAuthorizationOptions.Alert, LocationAuthorization = iOSLocationAuthorization.No }
+                Android = new AndroidNotificationPermission { RequestPermissionToScheduleExactAlarm = true }
             });
+
+
+
         }
 
         var notification = new Plugin.LocalNotification.NotificationRequest
@@ -33,7 +37,7 @@ internal class NotificationService : INotificationManager
             Schedule = new NotificationRequestSchedule
             {
                 NotifyTime = DateTime.Now.AddSeconds(10),
-                NotifyRepeatInterval = TimeSpan.FromMinutes(1), // required to be 1min or more.
+                NotifyRepeatInterval = TimeSpan.FromSeconds(20), // Repeat every 15 min
                 RepeatType = NotificationRepeat.TimeInterval,
             }
         };
