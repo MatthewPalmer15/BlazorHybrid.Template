@@ -1,4 +1,5 @@
-﻿using BlazorHybrid.Application;
+﻿using BlazorHybrid.Database;
+using BlazorHybrid.Infrastructure;
 using Microsoft.Extensions.Logging;
 
 namespace BlazorHybrid.App;
@@ -12,11 +13,10 @@ public static class MauiProgram
             .UseMauiApp<App>()
             .ConfigureFonts(fonts => { fonts.AddFont("OpenSans-Regular.ttf", "OpenSansRegular"); });
 
-        builder.Services.AddApplication();
-
         builder.Services.AddMauiBlazorWebView();
 
-        builder.Services.AddApplication();
+        builder.Services.AddInfrastructure();
+        builder.Services.AddDatabase();
 
 #if DEBUG
         builder.Services.AddBlazorWebViewDeveloperTools();

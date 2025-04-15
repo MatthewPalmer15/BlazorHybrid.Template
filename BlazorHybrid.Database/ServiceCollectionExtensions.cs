@@ -4,8 +4,8 @@ public static class ServiceCollectionExtensions
 {
     public static IServiceCollection AddDatabase(this IServiceCollection services)
     {
-        //services.AddMediatR(cfg => cfg.RegisterServicesFromAssemblies(AppDomain.CurrentDomain.GetAssemblies()));
-        //services.AddTransient(typeof(IPipelineBehavior<,>), typeof(CachedRequestBehaviour<,>));
+        services.AddDbContext<ApplicationDbContext>();
+        services.AddScoped<IDbContext, ApplicationDbContext>();
         return services;
     }
 }

@@ -17,8 +17,8 @@ public class ApplicationDbContext : DbContext, IDbContext
     {
         builder.HasAnnotation("Relational:Collation", "Latin1_General_CI_AS");
         builder.HasDefaultSchema("dbo");
-
         // builder.ApplyConfigurations();
+
         // 
         // if (_encryptionService != null)
         //     builder.UseEncryption(_encryptionService.EncryptionProvider);
@@ -26,7 +26,7 @@ public class ApplicationDbContext : DbContext, IDbContext
 
     protected override void OnConfiguring(DbContextOptionsBuilder optionsBuilder)
     {
-        optionsBuilder.UseSqlite("");
+        optionsBuilder.UseSqlite($"Data Source={Path.Combine(AppContext.BaseDirectory, "app.db")}");
         // optionsBuilder.UseLazyLoadingProxies();
         optionsBuilder.EnableSensitiveDataLogging();
         base.OnConfiguring(optionsBuilder);
