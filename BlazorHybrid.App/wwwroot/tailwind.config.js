@@ -1,8 +1,7 @@
 /** @type {import('tailwindcss').Config} */
 module.exports = {
     darkMode: 'class',
-    purge: ['../Components/**/*.{razor,cshtml}'],
-    content: ['../Components/**/*.{razor,cshtml}'],
+    content: ['../Components/**/*.{razor,cshtml}', './index.html'],
     theme: {},
     plugins: [
         require('@tailwindcss/forms'),

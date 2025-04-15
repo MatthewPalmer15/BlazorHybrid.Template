@@ -6,6 +6,7 @@ public partial class Counter : CustomComponentBase
 
     private void IncrementCount()
     {
+        throw new Exception("");
         currentCount++;
     }
 
