@@ -1,6 +1,21 @@
 ﻿using BlazorHybrid.Infrastructure.Encryption;
 using BlazorHybrid.Infrastructure.Services.Caching;
 using BlazorHybrid.Infrastructure.Services.Csv;
+using BlazorHybrid.Infrastructure.Services.Notification;
+
+#if ANDROID
+using BlazorHybrid.Infrastructure.Platforms.Android;
+#endif
+
+
+#if WINDOWS
+using BlazorHybrid.Infrastructure.Platforms.Windows;
+#endif
+
+
+#if IOS
+using BlazorHybrid.Infrastructure.Platforms.iOS;
+#endif
 
 namespace BlazorHybrid.Infrastructure;
 
@@ -15,6 +30,18 @@ public static class ServiceCollectionExtensions
 
         services.AddMemoryCache();
         services.AddScoped<ICacheManager, CacheManager>();
+
+
+
+#if ANDROID
+        services.AddScoped<INotificationManager, NotificationService>();
+#endif
+#if WINDOWS
+        services.AddScoped<INotificationManager, NotificationService>();
+#endif
+#if IOS
+        services.AddScoped<INotificationManager, NotificationService>();
+#endif
 
         return services;
     }
