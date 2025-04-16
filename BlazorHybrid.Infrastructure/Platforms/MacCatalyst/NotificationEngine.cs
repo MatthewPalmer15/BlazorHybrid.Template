@@ -33,7 +33,7 @@ internal class NotificationEngine : INotificationEngine
         if (request.Schedule == null)
         {
             trigger = UNTimeIntervalNotificationTrigger.CreateTrigger(1, false);
-            notificationRequest = UNNotificationRequest.FromIdentifier(Guid.NewGuid().ToString(), notification, trigger);
+            notificationRequest = UNNotificationRequest.FromIdentifier(notification.ToString(), notification, trigger);
             UNUserNotificationCenter.Current.AddNotificationRequest(notificationRequest, null);
             return true;
         }
@@ -42,7 +42,7 @@ internal class NotificationEngine : INotificationEngine
         if (timeInterval < 0) timeInterval = 1;
 
         trigger = UNTimeIntervalNotificationTrigger.CreateTrigger(timeInterval, false);
-        notificationRequest = UNNotificationRequest.FromIdentifier(Guid.NewGuid().ToString(), notification, trigger);
+        notificationRequest = UNNotificationRequest.FromIdentifier(request.NotificationId.ToString(), notification, trigger);
         UNUserNotificationCenter.Current.AddNotificationRequest(notificationRequest, null);
 
         if (!request.Schedule.Recurring) return true;
@@ -66,7 +66,7 @@ internal class NotificationEngine : INotificationEngine
             if (timeInterval < 0) timeInterval = 1;
 
             trigger = UNTimeIntervalNotificationTrigger.CreateTrigger(timeInterval, false);
-            notificationRequest = UNNotificationRequest.FromIdentifier(Guid.NewGuid().ToString(), notification, trigger);
+            notificationRequest = UNNotificationRequest.FromIdentifier(request.NotificationId.ToString(), notification, trigger);
             UNUserNotificationCenter.Current.AddNotificationRequest(notificationRequest, null);
         }
         return true;
