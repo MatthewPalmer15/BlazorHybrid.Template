@@ -2,6 +2,7 @@
 using BlazorHybrid.Infrastructure.Services.Caching;
 using BlazorHybrid.Infrastructure.Services.Csv;
 using BlazorHybrid.Infrastructure.Services.Notification;
+using BlazorHybrid.Infrastructure.Services;
 
 #if ANDROID
 using BlazorHybrid.Infrastructure.Platforms.Android;
@@ -37,15 +38,19 @@ public static class ServiceCollectionExtensions
 
 #if ANDROID
         services.AddScoped<INotificationEngine, NotificationEngine>();
+        services.AddScoped<IFileSystemManager, FileSystemManager>();
 #endif
 #if WINDOWS
         services.AddScoped<INotificationEngine, NotificationEngine>();
+        services.AddScoped<IFileSystemManager, FileSystemManager>();
 #endif
 #if IOS
         services.AddScoped<INotificationEngine, NotificationEngine>();
+        services.AddScoped<IFileSystemManager, FileSystemManager>();
 #endif
 #if MACCATALYST
         services.AddScoped<INotificationEngine, NotificationEngine>();
+        services.AddScoped<IFileSystemManager, FileSystemManager>();
 #endif
 
         return services;
