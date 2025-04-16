@@ -6,41 +6,44 @@ namespace BlazorHybrid.Infrastructure.Platforms.Windows;
 
 internal class NotificationEngine : INotificationEngine
 {
-    public async Task Send(string title, string message)
+    public async Task<bool> Send(SendNotificationRequest request, CancellationToken cancellationToken = default)
     {
-        new ToastContentBuilder()
-            .AddText(title)
-            .AddText(message)
-            .Show();
-    }
+        var notification = new ToastContentBuilder().AddText(request.Title);
+        if (!string.IsNullOrWhiteSpace(request.SubTitle))
+            notification.AddText(request.SubTitle);
 
-    public void ScheduleNotification(string title, string content, DateTime scheduleTime)
-    {
-        var toastContent = new ToastContentBuilder()
-            .AddText(title)
-            .AddText(content)
-            .GetToastContent();
+        notification.AddText(request.Message);
 
-        var scheduledToast = new ScheduledToastNotification(toastContent.GetXml(), new DateTimeOffset(scheduleTime));
-        ToastNotificationManager.CreateToastNotifier().AddToSchedule(scheduledToast);
-    }
-
-    public void ScheduleRecurringNotification(string title, string content, TimeSpan interval, int repeatCount)
-    {
-        var notifier = ToastNotificationManager.CreateToastNotifier();
-
-        for (int i = 1; i <= repeatCount; i++)
+        if (request.Schedule == null)
         {
-            DateTime futureTime = DateTime.Now.Add(interval * i);
-
-            var toastContent = new ToastContentBuilder()
-                .AddText(title)
-                .AddText(content)
-                .GetToastContent();
-
-            var scheduledToast = new ScheduledToastNotification(toastContent.GetXml(), new DateTimeOffset(futureTime));
-            notifier.AddToSchedule(scheduledToast);
+            notification.Show();
+            return true;
         }
+
+        var toastXml = notification.GetToastContent().GetXml();
+        var notifier = ToastNotificationManager.CreateToastNotifier();
+        notifier.AddToSchedule(new ScheduledToastNotification(toastXml, new DateTimeOffset(request.Schedule.ScheduleDateTime)));
+
+        if (!request.Schedule.Recurring) return true;
+        if (request.Schedule.RecurringEndDateTime <= request.Schedule.ScheduleDateTime) return false;
+
+        var timeSpanInterval = request.Schedule.RecurringRepeat switch
+        {
+            SendNotificationRequest.ScheduleRequest.NotificationRepeat.Daily => TimeSpan.FromDays(1),
+            SendNotificationRequest.ScheduleRequest.NotificationRepeat.Weekly => TimeSpan.FromDays(7),
+            SendNotificationRequest.ScheduleRequest.NotificationRepeat.TimeInterval => request.Schedule.RecurringTimeInterval,
+            _ => null
+        };
+
+        if (timeSpanInterval == null) return false;
+
+        for (var dateTime = request.Schedule.ScheduleDateTime.Add(timeSpanInterval.Value);
+             dateTime <= request.Schedule.RecurringEndDateTime;
+             dateTime = dateTime.Add(timeSpanInterval.Value))
+        {
+            notifier.AddToSchedule(new ScheduledToastNotification(toastXml, new DateTimeOffset(dateTime)));
+        }
+        return true;
     }
 
     public void Cancel(int notificationId)

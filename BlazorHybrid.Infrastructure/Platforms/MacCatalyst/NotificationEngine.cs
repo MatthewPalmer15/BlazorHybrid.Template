@@ -7,98 +7,74 @@ namespace BlazorHybrid.Infrastructure.Platforms.MacCatalyst;
 
 internal class NotificationEngine : INotificationEngine
 {
-    public async Task Send(string title, string message)
+    public async Task<bool> Send(SendNotificationRequest request, CancellationToken cancellationToken = default)
     {
-        await RequestAuthorization();
+        var settings = await UNUserNotificationCenter.Current.GetNotificationSettingsAsync();
+        if (settings.AuthorizationStatus == UNAuthorizationStatus.Denied) return false;
 
-        var content = new UNMutableNotificationContent
+        if (settings.AuthorizationStatus != UNAuthorizationStatus.Authorized)
         {
-            Title = title,
-            Body = message,
-            Sound = UNNotificationSound.Default
+            var (hasGrantedPermission, _) = await UNUserNotificationCenter.Current.RequestAuthorizationAsync(UNAuthorizationOptions.Alert | UNAuthorizationOptions.Sound | UNAuthorizationOptions.Badge);
+            if (!hasGrantedPermission) return false;
+        }
+
+        UNTimeIntervalNotificationTrigger trigger;
+        UNNotificationRequest notificationRequest;
+        double timeInterval = 0;
+
+        var notification = new UNMutableNotificationContent
+        {
+            Title = request.Title,
+            Subtitle = request.SubTitle ?? "",
+            Body = request.Message,
+            Sound = UNNotificationSound.Default,
         };
 
-        var trigger = UNTimeIntervalNotificationTrigger.CreateTrigger(1, false); // Fire after 1 second
-
-        var request = UNNotificationRequest.FromIdentifier(Guid.NewGuid().ToString(), content, trigger);
-
-        UNUserNotificationCenter.Current.AddNotificationRequest(request, (err) =>
+        if (request.Schedule == null)
         {
-            if (err != null)
-            {
-                Console.WriteLine($"Notification error: {err}");
-            }
-        });
-    }
+            trigger = UNTimeIntervalNotificationTrigger.CreateTrigger(1, false);
+            notificationRequest = UNNotificationRequest.FromIdentifier(Guid.NewGuid().ToString(), notification, trigger);
+            UNUserNotificationCenter.Current.AddNotificationRequest(notificationRequest, null);
+            return true;
+        }
 
-    public async Task ScheduleNotification(string title, string content, DateTime scheduleTime)
-    {
-        await RequestAuthorization();
-
-        var notifContent = new UNMutableNotificationContent
-        {
-            Title = title,
-            Body = content,
-            Sound = UNNotificationSound.Default
-        };
-
-        var timeInterval = (scheduleTime - DateTime.Now).TotalSeconds;
+        timeInterval = (request.Schedule.ScheduleDateTime - DateTime.Now).TotalSeconds;
         if (timeInterval < 0) timeInterval = 1;
 
-        var trigger = UNTimeIntervalNotificationTrigger.CreateTrigger(timeInterval, false);
-        var request = UNNotificationRequest.FromIdentifier(Guid.NewGuid().ToString(), notifContent, trigger);
+        trigger = UNTimeIntervalNotificationTrigger.CreateTrigger(timeInterval, false);
+        notificationRequest = UNNotificationRequest.FromIdentifier(Guid.NewGuid().ToString(), notification, trigger);
+        UNUserNotificationCenter.Current.AddNotificationRequest(notificationRequest, null);
 
-        UNUserNotificationCenter.Current.AddNotificationRequest(request, (err) =>
+        if (!request.Schedule.Recurring) return true;
+        if (request.Schedule.RecurringEndDateTime <= request.Schedule.ScheduleDateTime) return false;
+
+        var timeSpanInterval = request.Schedule.RecurringRepeat switch
         {
-            if (err != null)
-            {
-                Console.WriteLine($"Scheduling error: {err}");
-            }
-        });
-    }
+            SendNotificationRequest.ScheduleRequest.NotificationRepeat.Daily => TimeSpan.FromDays(1),
+            SendNotificationRequest.ScheduleRequest.NotificationRepeat.Weekly => TimeSpan.FromDays(7),
+            SendNotificationRequest.ScheduleRequest.NotificationRepeat.TimeInterval => request.Schedule.RecurringTimeInterval,
+            _ => null
+        };
 
-    public async Task ScheduleRecurringNotification(string title, string content, TimeSpan interval, int repeatCount)
-    {
-        await RequestAuthorization();
+        if (timeSpanInterval == null) return false;
 
-        for (int i = 0; i < repeatCount; i++)
+        for (var dateTime = request.Schedule.ScheduleDateTime.Add(timeSpanInterval.Value);
+             dateTime <= request.Schedule.RecurringEndDateTime;
+             dateTime = dateTime.Add(timeSpanInterval.Value))
         {
-            var notifContent = new UNMutableNotificationContent
-            {
-                Title = title,
-                Body = content,
-                Sound = UNNotificationSound.Default
-            };
+            timeInterval = (dateTime - DateTime.Now).TotalSeconds;
+            if (timeInterval < 0) timeInterval = 1;
 
-            var trigger = UNTimeIntervalNotificationTrigger.CreateTrigger(interval.TotalSeconds * (i + 1), false);
-            var request = UNNotificationRequest.FromIdentifier(Guid.NewGuid().ToString(), notifContent, trigger);
-
-            UNUserNotificationCenter.Current.AddNotificationRequest(request, (err) =>
-            {
-                if (err != null)
-                {
-                    Console.WriteLine($"Recurring notification error: {err}");
-                }
-            });
+            trigger = UNTimeIntervalNotificationTrigger.CreateTrigger(timeInterval, false);
+            notificationRequest = UNNotificationRequest.FromIdentifier(Guid.NewGuid().ToString(), notification, trigger);
+            UNUserNotificationCenter.Current.AddNotificationRequest(notificationRequest, null);
         }
+        return true;
     }
 
     public void Cancel(int notificationId)
     {
-        var id = notificationId.ToString();
-        UNUserNotificationCenter.Current.RemovePendingNotificationRequests(new[] { id });
-        UNUserNotificationCenter.Current.RemoveDeliveredNotifications(new[] { id });
-    }
-
-    private async Task RequestAuthorization()
-    {
-        var (granted, _) = await UNUserNotificationCenter.Current.RequestAuthorizationAsync(
-            UNAuthorizationOptions.Alert | UNAuthorizationOptions.Sound | UNAuthorizationOptions.Badge
-        );
-
-        if (!granted)
-        {
-            Console.WriteLine("Notification permission not granted.");
-        }
+        UNUserNotificationCenter.Current.RemovePendingNotificationRequests([notificationId.ToString()]);
+        UNUserNotificationCenter.Current.RemoveDeliveredNotifications([notificationId.ToString()]);
     }
 }

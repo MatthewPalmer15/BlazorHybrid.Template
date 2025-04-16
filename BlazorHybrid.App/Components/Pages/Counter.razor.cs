@@ -11,7 +11,11 @@ public partial class Counter : CustomComponentBase
 
     private void IncrementCount()
     {
-        NotificationEngine.Send("Authenticate Code", "Your authentication code is 569324. This will expire in 5 minutes.");
+        NotificationEngine.Send(new SendNotificationRequest
+        {
+            Title = "Authenticate Code",
+            Message = "Your authentication code is 569324. This will expire in 5 minutes."
+        });
         currentCount++;
     }
     private void DecreaseCount()
