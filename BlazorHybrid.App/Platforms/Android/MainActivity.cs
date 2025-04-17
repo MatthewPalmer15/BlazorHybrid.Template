@@ -12,26 +12,23 @@ namespace BlazorHybrid.App.Platforms.Android;
                            ConfigChanges.ScreenLayout | ConfigChanges.SmallestScreenSize | ConfigChanges.Density)]
 public class MainActivity : MauiAppCompatActivity
 {
+    private const int RequestNotificationId = 10001;
 
     public static readonly string CHANNEL_ID = "com.maruki.blazorhybrid.template";
-    const int RequestNotificationId = 10001;
 
     protected override void OnCreate(Bundle savedInstanceState)
     {
         base.OnCreate(savedInstanceState);
 
         if (Build.VERSION.SdkInt >= BuildVersionCodes.Tiramisu) // API 33+
-        {
             if (ContextCompat.CheckSelfPermission(this, Manifest.Permission.PostNotifications) != Permission.Granted)
-            {
-                ActivityCompat.RequestPermissions(this, new[] { Manifest.Permission.PostNotifications }, RequestNotificationId);
-            }
-        }
+                ActivityCompat.RequestPermissions(this, new[] { Manifest.Permission.PostNotifications },
+                    RequestNotificationId);
 
         CreateNotificationChannel();
     }
 
-    void CreateNotificationChannel()
+    private void CreateNotificationChannel()
     {
         if (Build.VERSION.SdkInt >= BuildVersionCodes.O)
         {
@@ -44,5 +41,4 @@ public class MainActivity : MauiAppCompatActivity
             notificationManager.CreateNotificationChannel(channel);
         }
     }
-
 }

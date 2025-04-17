@@ -6,7 +6,11 @@ namespace BlazorHybrid.Infrastructure.Platforms.Android;
 
 internal class NotificationEngine : INotificationEngine
 {
-    private NotificationPermission _permission => new() { AskPermission = true, Android = new AndroidNotificationPermission { RequestPermissionToScheduleExactAlarm = true } };
+    private NotificationPermission _permission => new()
+    {
+        AskPermission = true,
+        Android = new AndroidNotificationPermission { RequestPermissionToScheduleExactAlarm = true }
+    };
 
     public async Task<bool> Send(SendNotificationRequest request, CancellationToken cancellationToken = default)
     {
@@ -14,10 +18,8 @@ internal class NotificationEngine : INotificationEngine
             return false;
 
         if (!await LocalNotificationCenter.Current.AreNotificationsEnabled(_permission))
-        {
             if (!await LocalNotificationCenter.Current.RequestNotificationPermission(_permission))
                 return false;
-        }
 
         var notification = new NotificationRequest
         {
@@ -38,11 +40,13 @@ internal class NotificationEngine : INotificationEngine
                 {
                     SendNotificationRequest.ScheduleRequest.NotificationRepeat.Daily => NotificationRepeat.Daily,
                     SendNotificationRequest.ScheduleRequest.NotificationRepeat.Weekly => NotificationRepeat.Weekly,
-                    SendNotificationRequest.ScheduleRequest.NotificationRepeat.TimeInterval => NotificationRepeat.TimeInterval,
+                    SendNotificationRequest.ScheduleRequest.NotificationRepeat.TimeInterval => NotificationRepeat
+                        .TimeInterval,
                     _ => NotificationRepeat.No
                 };
 
-                if (notification.Schedule.RepeatType == NotificationRepeat.TimeInterval && request.Schedule.RecurringTimeInterval.HasValue)
+                if (notification.Schedule.RepeatType == NotificationRepeat.TimeInterval &&
+                    request.Schedule.RecurringTimeInterval.HasValue)
                     notification.Schedule.NotifyRepeatInterval = request.Schedule.RecurringTimeInterval;
 
                 if (request.Schedule.RecurringEndDateTime.HasValue)
@@ -53,6 +57,7 @@ internal class NotificationEngine : INotificationEngine
                 notification.Schedule.RepeatType = NotificationRepeat.No;
             }
         }
+
         return await LocalNotificationCenter.Current.Show(notification);
     }
 

@@ -22,7 +22,8 @@ internal class NotificationEngine : INotificationEngine
 
         var toastXml = notification.GetToastContent().GetXml();
         var notifier = ToastNotificationManager.CreateToastNotifier();
-        notifier.AddToSchedule(new ScheduledToastNotification(toastXml, new DateTimeOffset(request.Schedule.ScheduleDateTime)));
+        notifier.AddToSchedule(new ScheduledToastNotification(toastXml,
+            new DateTimeOffset(request.Schedule.ScheduleDateTime)));
 
         if (!request.Schedule.Recurring) return true;
         if (request.Schedule.RecurringEndDateTime <= request.Schedule.ScheduleDateTime) return false;
@@ -31,7 +32,8 @@ internal class NotificationEngine : INotificationEngine
         {
             SendNotificationRequest.ScheduleRequest.NotificationRepeat.Daily => TimeSpan.FromDays(1),
             SendNotificationRequest.ScheduleRequest.NotificationRepeat.Weekly => TimeSpan.FromDays(7),
-            SendNotificationRequest.ScheduleRequest.NotificationRepeat.TimeInterval => request.Schedule.RecurringTimeInterval,
+            SendNotificationRequest.ScheduleRequest.NotificationRepeat.TimeInterval => request.Schedule
+                .RecurringTimeInterval,
             _ => null
         };
 
@@ -43,6 +45,7 @@ internal class NotificationEngine : INotificationEngine
         {
             notifier.AddToSchedule(new ScheduledToastNotification(toastXml, new DateTimeOffset(dateTime)));
         }
+
         return true;
     }
 

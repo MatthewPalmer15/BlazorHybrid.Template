@@ -2,7 +2,6 @@
 
 namespace BlazorHybrid.Infrastructure.Platforms.iOS;
 
-
 internal class FileSystemManager : IFileSystemManager
 {
     private string? GetSpecialFolderDirectory()
@@ -10,7 +9,8 @@ internal class FileSystemManager : IFileSystemManager
         return Environment.GetFolderPath(Environment.SpecialFolder.MyDocuments);
     }
 
-    public async Task<byte[]?> Read(IFileSystemManager.SpecialFolder folder, string filePath, CancellationToken cancellationToken = default)
+    public async Task<byte[]?> Read(IFileSystemManager.SpecialFolder folder, string filePath,
+        CancellationToken cancellationToken = default)
     {
         var basePath = GetSpecialFolderDirectory();
         if (string.IsNullOrWhiteSpace(basePath))
@@ -23,7 +23,8 @@ internal class FileSystemManager : IFileSystemManager
         return File.Exists(filePath) ? await File.ReadAllBytesAsync(filePath, cancellationToken) : null;
     }
 
-    public async Task<bool> Write(IFileSystemManager.SpecialFolder folder, string filePath, byte[] file, CancellationToken cancellationToken = default)
+    public async Task<bool> Write(IFileSystemManager.SpecialFolder folder, string filePath, byte[] file,
+        CancellationToken cancellationToken = default)
     {
         var basePath = GetSpecialFolderDirectory();
         if (string.IsNullOrWhiteSpace(basePath))

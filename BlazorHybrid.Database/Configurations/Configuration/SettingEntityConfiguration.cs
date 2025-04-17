@@ -1,4 +1,5 @@
 ﻿using BlazorHybrid.Database.Entities.Configuration;
+using BlazorHybrid.Database.Extensions;
 using Microsoft.EntityFrameworkCore;
 using Microsoft.EntityFrameworkCore.Metadata.Builders;
 
@@ -37,9 +38,8 @@ internal class SettingEntityConfiguration : IEntityTypeConfiguration<Setting>
         builder.Property(e => e.Value)
             .HasMaxLength(-1)
             .HasDefaultValue(string.Empty)
-            .IsRequired();
-        //.IsEncrypted();
-
+            .IsRequired()
+            .IsEncrypted();
 
         builder.Property(e => e.IsSystemManaged)
             .HasDefaultValue(false)

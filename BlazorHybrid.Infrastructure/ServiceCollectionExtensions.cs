@@ -1,9 +1,8 @@
 ﻿using BlazorHybrid.Infrastructure.Encryption;
+using BlazorHybrid.Infrastructure.Services;
 using BlazorHybrid.Infrastructure.Services.Caching;
 using BlazorHybrid.Infrastructure.Services.Csv;
 using BlazorHybrid.Infrastructure.Services.Notification;
-using BlazorHybrid.Infrastructure.Services;
-
 #if ANDROID
 using BlazorHybrid.Infrastructure.Platforms.Android;
 #endif
@@ -33,7 +32,6 @@ public static class ServiceCollectionExtensions
 
         services.AddMemoryCache();
         services.AddScoped<ICacheManager, CacheManager>();
-
 
 
 #if ANDROID

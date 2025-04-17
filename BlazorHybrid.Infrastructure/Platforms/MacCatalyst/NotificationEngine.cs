@@ -2,7 +2,6 @@
 using UserNotifications;
 
 
-
 namespace BlazorHybrid.Infrastructure.Platforms.MacCatalyst;
 
 internal class NotificationEngine : INotificationEngine
@@ -14,7 +13,8 @@ internal class NotificationEngine : INotificationEngine
 
         if (settings.AuthorizationStatus != UNAuthorizationStatus.Authorized)
         {
-            var (hasGrantedPermission, _) = await UNUserNotificationCenter.Current.RequestAuthorizationAsync(UNAuthorizationOptions.Alert | UNAuthorizationOptions.Sound | UNAuthorizationOptions.Badge);
+            var (hasGrantedPermission, _) = await UNUserNotificationCenter.Current.RequestAuthorizationAsync(
+                UNAuthorizationOptions.Alert | UNAuthorizationOptions.Sound | UNAuthorizationOptions.Badge);
             if (!hasGrantedPermission) return false;
         }
 
@@ -27,7 +27,7 @@ internal class NotificationEngine : INotificationEngine
             Title = request.Title,
             Subtitle = request.SubTitle ?? "",
             Body = request.Message,
-            Sound = UNNotificationSound.Default,
+            Sound = UNNotificationSound.Default
         };
 
         if (request.Schedule == null)
@@ -42,7 +42,8 @@ internal class NotificationEngine : INotificationEngine
         if (timeInterval < 0) timeInterval = 1;
 
         trigger = UNTimeIntervalNotificationTrigger.CreateTrigger(timeInterval, false);
-        notificationRequest = UNNotificationRequest.FromIdentifier(request.NotificationId.ToString(), notification, trigger);
+        notificationRequest =
+            UNNotificationRequest.FromIdentifier(request.NotificationId.ToString(), notification, trigger);
         UNUserNotificationCenter.Current.AddNotificationRequest(notificationRequest, null);
 
         if (!request.Schedule.Recurring) return true;
@@ -52,7 +53,8 @@ internal class NotificationEngine : INotificationEngine
         {
             SendNotificationRequest.ScheduleRequest.NotificationRepeat.Daily => TimeSpan.FromDays(1),
             SendNotificationRequest.ScheduleRequest.NotificationRepeat.Weekly => TimeSpan.FromDays(7),
-            SendNotificationRequest.ScheduleRequest.NotificationRepeat.TimeInterval => request.Schedule.RecurringTimeInterval,
+            SendNotificationRequest.ScheduleRequest.NotificationRepeat.TimeInterval => request.Schedule
+                .RecurringTimeInterval,
             _ => null
         };
 
@@ -66,9 +68,11 @@ internal class NotificationEngine : INotificationEngine
             if (timeInterval < 0) timeInterval = 1;
 
             trigger = UNTimeIntervalNotificationTrigger.CreateTrigger(timeInterval, false);
-            notificationRequest = UNNotificationRequest.FromIdentifier(request.NotificationId.ToString(), notification, trigger);
+            notificationRequest =
+                UNNotificationRequest.FromIdentifier(request.NotificationId.ToString(), notification, trigger);
             UNUserNotificationCenter.Current.AddNotificationRequest(notificationRequest, null);
         }
+
         return true;
     }
 

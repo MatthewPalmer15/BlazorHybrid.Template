@@ -25,7 +25,7 @@ internal class EncryptionService : IEncryptionService
     /// <value>
     ///     An <see cref="IEncryptionProvider" /> that uses the AES algorithm.
     /// </value>
-    public IEncryptionProvider EncryptionProvider { get; private set; }
+    public IEncryptionProvider EncryptionProvider { get; }
 
     /// <summary>
     ///     Encrypts the specified text.

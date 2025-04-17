@@ -2,6 +2,8 @@
 // The .NET Foundation licenses this file to you under the MIT license.
 
 using BlazorHybrid.Database.Entities.Configuration;
+using BlazorHybrid.Database.Extensions;
+using BlazorHybrid.Infrastructure.Encryption;
 using Microsoft.EntityFrameworkCore;
 
 namespace BlazorHybrid.Database;
@@ -9,7 +11,7 @@ namespace BlazorHybrid.Database;
 /// <summary>
 ///     Athena DB Context without ASP.NET Identity
 /// </summary>
-public class ApplicationDbContext : DbContext, IDbContext
+public class ApplicationDbContext(IEncryptionService encryptionService) : DbContext, IDbContext
 {
     public DbSet<Setting> Settings { get; set; }
 
@@ -17,11 +19,8 @@ public class ApplicationDbContext : DbContext, IDbContext
     {
         builder.HasAnnotation("Relational:Collation", "Latin1_General_CI_AS");
         builder.HasDefaultSchema("dbo");
-        // builder.ApplyConfigurations();
-
-        // 
-        // if (_encryptionService != null)
-        //     builder.UseEncryption(_encryptionService.EncryptionProvider);
+        builder.ApplyConfigurations();
+        builder.UseEncryption(encryptionService.EncryptionProvider);
     }
 
     protected override void OnConfiguring(DbContextOptionsBuilder optionsBuilder)
