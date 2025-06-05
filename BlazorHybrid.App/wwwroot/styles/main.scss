@@ -1,12 +1,132 @@
 @import 'tailwindcss/base';
 @import 'tailwindcss/components';
 @import 'tailwindcss/utilities';
+@import "flatpickr/dist/flatpickr.min.css";
+@import "utility/fonts.scss";
 
 .hs-overlay-backdrop.bg-gray-900 {
-  background-color: rgba(17, 24, 39, 0.5); /* Set your desired background color and opacity */
+    background-color: rgba(17, 24, 39, 0.5); /* Set your desired background color and opacity */
 }
 
 /* Override for elements with both hs-overlay-backdrop and dark:bg-neutral-900 */
 .hs-overlay-backdrop.dark\:bg-neutral-900 {
-  background-color: rgba(38, 50, 56, 0.8); /* Set your desired background color and opacity */
+    background-color: rgba(38, 50, 56, 0.8); /* Set your desired background color and opacity */
+}
+
+.dark-scrollbar::-webkit-scrollbar {
+    width: 8px;
+}
+
+.dark-scrollbar::-webkit-scrollbar-thumb {
+    background-color: #333;
+    border-radius: 4px;
+}
+
+.dark-scrollbar::-webkit-scrollbar-track {
+    background: transparent;
+}
+
+html, body {
+    margin: 0;
+    padding: 0;
+    height: 100%;
+    overflow-x: hidden;
+}
+
+#animated-background {
+    position: fixed;
+    top: 0;
+    left: 0;
+    height: 100vh;
+    width: 100vw;
+    z-index: -10;
+    pointer-events: none;
+}
+
+
+/* === LIGHT MODE === */
+.flatpickr-calendar {
+    @apply bg-white border border-gray-200 rounded-lg shadow-lg text-sm text-gray-800;
+}
+
+.flatpickr-day {
+    @apply w-8 h-8 flex items-center justify-center rounded hover:bg-blue-100;
+}
+
+.flatpickr-day.today {
+    @apply border border-blue-500 text-blue-600;
+}
+
+.flatpickr-day.selected {
+    @apply bg-blue-500 text-white;
+}
+
+.flatpickr-months,
+.flatpickr-weekdays {
+    @apply text-gray-700 font-medium;
+}
+
+/* === DARK MODE === */
+.dark .flatpickr-calendar {
+    @apply bg-neutral-900 border border-neutral-700 text-neutral-200;
+}
+
+.dark .flatpickr-months {
+    @apply bg-neutral-900 text-neutral-200 border-b border-neutral-700 !important;
+}
+
+.dark .flatpickr-weekdays {
+    @apply bg-neutral-900 text-neutral-300 !important;
+}
+
+.dark .flatpickr-weekday {
+    @apply bg-neutral-900 text-neutral-400;
+}
+
+.dark .flatpickr-day {
+    @apply text-neutral-300 hover:bg-neutral-800;
+}
+
+.dark .flatpickr-day.today {
+    @apply border border-blue-400 text-blue-400;
+}
+
+.dark .flatpickr-day.selected {
+    @apply bg-blue-500 text-white;
+}
+
+.dark .flatpickr-current-month input.cur-year {
+    @apply bg-neutral-900 text-neutral-200;
+}
+
+.dark .flatpickr-prev-month,
+.dark .flatpickr-next-month {
+    color: #ffffff !important; /* white arrows */
+    transition: color 0.2s ease-in-out !important;
+}
+
+.dark .flatpickr-prev-month:hover,
+.dark .flatpickr-next-month:hover {
+    color: #60a5fa !important; /* blue-400 on hover */
+}
+
+/* Month dropdown */
+.dark .flatpickr-monthDropdown-months {
+    @apply bg-neutral-800 text-white border border-neutral-700 shadow-lg;
+}
+
+.dark .flatpickr-monthDropdown-months option {
+    @apply bg-neutral-800 text-white !important;
+}
+
+/* Dark mode arrows: make SVG white, blue on hover */
+.dark .flatpickr-prev-month svg,
+.dark .flatpickr-next-month svg {
+    fill: #ffffff !important; /* white arrow */
+    transition: fill 0.2s ease-in-out;
+}
+
+.dark .flatpickr-prev-month:hover svg,
+.dark .flatpickr-next-month:hover svg {
+    fill: #60a5fa !important; /* blue-400 on hover */
 }
