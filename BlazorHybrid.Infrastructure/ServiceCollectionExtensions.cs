@@ -4,6 +4,7 @@ using BlazorHybrid.Infrastructure.Services.Csv;
 using BlazorHybrid.Infrastructure.Services.Toast;
 using BlazorHybrid.Infrastructure.Services.Notification;
 using BlazorHybrid.Infrastructure.Encryption;
+using BlazorHybrid.Infrastructure.Services;
 using BlazorHybrid.Infrastructure.Services.Caching;
 
 #if ANDROID
@@ -39,7 +40,6 @@ public static class ServiceCollectionExtensions
         services.AddScoped<IToastManager, ToastManager>();
         services.AddScoped<IJsonSerializer, JsonSerializer>();
         services.AddScoped<IXmlSerializer, XmlSerializer>();
-
 
 #if ANDROID
         services.AddScoped<INotificationEngine, NotificationEngine>();

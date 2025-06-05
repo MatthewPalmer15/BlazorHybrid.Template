@@ -9,14 +9,19 @@ public partial class Counter : CustomComponentBase
 
     [Inject] public INotificationEngine NotificationEngine { get; set; } = null!;
 
-    private void IncrementCount()
+    private async Task IncrementCount()
     {
+        await NotificationEngine.Send(new SendNotificationRequest
+        {
+            Title = "Authenticate Code",
+            Message = "Your authentication code is 569324. This will expire in 5 minutes."
+        });
         currentCount++;
     }
+
     private void DecreaseCount()
     {
         NotificationEngine.Cancel(100);
         currentCount--;
     }
-
 }
