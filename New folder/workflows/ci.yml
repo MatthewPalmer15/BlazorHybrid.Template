@@ -1,0 +1,76 @@
+name: CI Pipeline
+
+on:
+  push:
+    branches: [ main ]
+  pull_request:
+    branches: [ main ]
+
+jobs:
+  build-dotnet:
+    name: Build CSharp (.NET MAUI)
+    runs-on: windows-latest
+    steps:
+      - name: Checkout code
+        uses: actions/checkout@v4
+
+      - name: Setup .NET
+        uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: '9.0.x' # adjust based on your project
+
+      - name: Restore dependencies
+        run: dotnet restore
+
+      - name: Build .NET project
+        run: dotnet build --configuration Release --no-restore
+
+  build-webpack:
+    name: Build Webpack
+    runs-on: ubuntu-latest
+    needs: build-dotnet
+    steps:
+      - name: Checkout code
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: '18'
+
+      - name: Install dependencies
+        run: npm install
+        working-directory: ./YourFrontendDirectory
+
+      - name: Build Webpack
+        run: npm run build
+        working-directory: ./YourFrontendDirectory
+
+  test:
+    name: Run Tests
+    runs-on: windows-latest
+    needs: [build-dotnet]
+    steps:
+      - name: Checkout code
+        uses: actions/checkout@v4
+
+      - name: Setup .NET
+        uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: '9.0.x'
+
+      - name: Run tests
+        run: dotnet test --no-restore --verbosity normal
+
+  deploy:
+    name: Deploy
+    runs-on: ubuntu-latest
+    needs: [build-dotnet, build-webpack, test]
+    if: github.ref == 'refs/heads/main' && github.event_name == 'push'
+    steps:
+      - name: Checkout code
+        uses: actions/checkout@v4
+
+      # Add your deploy steps here, for example:
+      - name: Deploy to GitHub Pages / FTP / Azure / etc.
+        run: echo "Add deployment logic here"
