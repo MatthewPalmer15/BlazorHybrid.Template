@@ -17,7 +17,7 @@ jobs:
       - name: Setup .NET
         uses: actions/setup-dotnet@v4
         with:
-          dotnet-version: '9.0.x'
+          dotnet-version: '9.0.5'
 
       - name: Install MAUI and Windows workloads
         run: |
@@ -62,19 +62,7 @@ jobs:
       - name: Setup .NET
         uses: actions/setup-dotnet@v4
         with:
-          dotnet-version: '9.0.x'
+          dotnet-version: '9.0.5'
 
       - name: Run tests
         run: dotnet test --no-restore --verbosity normal
-
-  deploy:
-    name: Deploy
-    runs-on: ubuntu-latest
-    needs: [build-dotnet, build-webpack, test]
-    if: github.ref == 'refs/heads/main' && github.event_name == 'push'
-    steps:
-      - name: Checkout code
-        uses: actions/checkout@v4
-
-      - name: Deploy to GitHub Pages / FTP / Azure / etc.
-        run: echo "Add deployment logic here"
