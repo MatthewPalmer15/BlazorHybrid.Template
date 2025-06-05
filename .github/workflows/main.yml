@@ -20,13 +20,13 @@ jobs:
           dotnet-version: '9.0.300'
 
       - name: Install required workloads
-        run: |
-          dotnet workload install maui
+        run: dotnet workload install maui
+
+      - name: Restore (CI-safe)
+        run: dotnet restore /p:UseSystemRuntimeGraph=true
 
       - name: Build solution (CI-safe)
-        run: |
-          dotnet restore --runtime win-x64 /p:RuntimeFrameworkVersion=9.0.0
-          dotnet build --configuration Release --runtime win-x64 --no-restore /p:RuntimeFrameworkVersion=9.0.0
+        run: dotnet build --configuration Release --no-restore /p:UseSystemRuntimeGraph=true
 
   build-webpack:
     name: ✅ Build Frontend (Webpack)
