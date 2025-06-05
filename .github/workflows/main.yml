@@ -17,7 +17,7 @@ jobs:
       - name: Setup .NET
         uses: actions/setup-dotnet@v4
         with:
-          dotnet-version: '9.0.5'
+          dotnet-version: '9.0.300'
 
       - name: Install MAUI and Windows workloads
         run: |
@@ -62,7 +62,7 @@ jobs:
       - name: Setup .NET
         uses: actions/setup-dotnet@v4
         with:
-          dotnet-version: '9.0.5'
+          dotnet-version: '9.0.300'
 
       - name: Run tests
         run: dotnet test --no-restore --verbosity normal
