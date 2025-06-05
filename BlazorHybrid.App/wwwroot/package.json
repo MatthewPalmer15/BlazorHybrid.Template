@@ -5,6 +5,7 @@
   "devDependencies": {
     "@types/aos": "^3.0.7",
     "autoprefixer": "^10.4.20",
+    "copy-webpack-plugin": "^13.0.0",
     "css-loader": "^7.1.2",
     "mini-css-extract-plugin": "^2.9.0",
     "postcss": "^8.4.40",
@@ -38,6 +39,10 @@
     "@tailwindcss/typography": "^0.5.14",
     "@types/webpack-sources": "^3.2.3",
     "aos": "^3.0.0-beta.6",
-    "preline": "^2.4.1"
+    "flatpickr": "^4.6.13",
+    "lodash": "^4.17.21",
+    "lucide": "^0.507.0",
+    "preline": "^2.4.1",
+    "vanilla-calendar-pro": "^3.0.4"
   }
 }

@@ -1,4 +1,4 @@
-﻿namespace BlazorHybrid.Application.Configuration.Models;
+﻿namespace BlazorHybrid.Application.System.Models;
 
 public class GetSettingByKeyResult
 {

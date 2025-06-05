@@ -1,10 +1,10 @@
-﻿using System.Text;
-using BlazorHybrid.Infrastructure.Encryption.Providers.Abstract;
+﻿using BlazorHybrid.Infrastructure.Encryption.Providers.Abstract;
 using BlazorHybrid.Infrastructure.Encryption.Providers.Concrete;
+using System.Text;
 
 namespace BlazorHybrid.Infrastructure.Encryption;
 
-internal class EncryptionService : IEncryptionService
+public class EncryptionService : IEncryptionService
 {
     public EncryptionService()
     {
@@ -25,7 +25,7 @@ internal class EncryptionService : IEncryptionService
     /// <value>
     ///     An <see cref="IEncryptionProvider" /> that uses the AES algorithm.
     /// </value>
-    public IEncryptionProvider EncryptionProvider { get; private set; }
+    public IEncryptionProvider EncryptionProvider { get; }
 
     /// <summary>
     ///     Encrypts the specified text.

@@ -1,4 +1,4 @@
-﻿using BlazorHybrid.Database.Entities.Configuration;
+﻿using BlazorHybrid.Database.Entities.System;
 using Microsoft.EntityFrameworkCore;
 
 namespace BlazorHybrid.Database;

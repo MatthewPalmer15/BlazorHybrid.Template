@@ -5,25 +5,8 @@ namespace BlazorHybrid.Infrastructure.Platforms.Android;
 
 internal class FileSystemManager : IFileSystemManager
 {
-    private string? GetSpecialFolderDirectory(IFileSystemManager.SpecialFolder folder)
-    {
-        var directoryPath = folder switch
-        {
-            IFileSystemManager.SpecialFolder.Downloads => Environment.DirectoryDownloads,
-            IFileSystemManager.SpecialFolder.Documents => Environment.DirectoryDocuments,
-            IFileSystemManager.SpecialFolder.Pictures => Environment.DirectoryPictures,
-            IFileSystemManager.SpecialFolder.Videos => Environment.DirectoryMovies,
-            _ => null,
-        };
-
-        if (string.IsNullOrWhiteSpace(directoryPath))
-            return null;
-
-        return Environment.GetExternalStoragePublicDirectory(directoryPath)?.AbsolutePath;
-    }
-
-
-    public async Task<byte[]?> Read(IFileSystemManager.SpecialFolder folder, string filePath, CancellationToken cancellationToken = default)
+    public async Task<byte[]?> Read(IFileSystemManager.SpecialFolder folder, string filePath,
+        CancellationToken cancellationToken = default)
     {
         var hasPermissions = await RequestPermission(cancellationToken);
         if (!hasPermissions) return null;
@@ -39,7 +22,8 @@ internal class FileSystemManager : IFileSystemManager
         return File.Exists(filePath) ? await File.ReadAllBytesAsync(filePath, cancellationToken) : null;
     }
 
-    public async Task<bool> Write(IFileSystemManager.SpecialFolder folder, string filePath, byte[] file, CancellationToken cancellationToken = default)
+    public async Task<bool> Write(IFileSystemManager.SpecialFolder folder, string filePath, byte[] file,
+        CancellationToken cancellationToken = default)
     {
         var hasPermissions = await RequestPermission(cancellationToken);
         if (!hasPermissions) return false;
@@ -54,6 +38,23 @@ internal class FileSystemManager : IFileSystemManager
 
         await File.WriteAllBytesAsync(filePath, file, cancellationToken);
         return true;
+    }
+
+    private string? GetSpecialFolderDirectory(IFileSystemManager.SpecialFolder folder)
+    {
+        var directoryPath = folder switch
+        {
+            IFileSystemManager.SpecialFolder.Downloads => Environment.DirectoryDownloads,
+            IFileSystemManager.SpecialFolder.Documents => Environment.DirectoryDocuments,
+            IFileSystemManager.SpecialFolder.Pictures => Environment.DirectoryPictures,
+            IFileSystemManager.SpecialFolder.Videos => Environment.DirectoryMovies,
+            _ => null
+        };
+
+        if (string.IsNullOrWhiteSpace(directoryPath))
+            return null;
+
+        return Environment.GetExternalStoragePublicDirectory(directoryPath)?.AbsolutePath;
     }
 
     private async Task<bool> RequestPermission(CancellationToken cancellationToken = default)
@@ -77,9 +78,10 @@ internal class FileSystemManager : IFileSystemManager
                     case PermissionStatus.Denied:
                         return false;
                 }
+
                 break;
         }
+
         return false;
     }
-
 }

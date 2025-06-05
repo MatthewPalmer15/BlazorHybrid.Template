@@ -2,9 +2,37 @@
 
 namespace BlazorHybrid.Infrastructure.Platforms.Windows;
 
-
 internal class FileSystemManager : IFileSystemManager
 {
+    public async Task<byte[]?> Read(IFileSystemManager.SpecialFolder folder, string filePath,
+        CancellationToken cancellationToken = default)
+    {
+        var basePath = GetSpecialFolderDirectory(folder);
+        if (string.IsNullOrWhiteSpace(basePath))
+            return null;
+
+        filePath = Path.Combine(basePath, filePath);
+        if (string.IsNullOrWhiteSpace(filePath))
+            return null;
+
+        return File.Exists(filePath) ? await File.ReadAllBytesAsync(filePath, cancellationToken) : null;
+    }
+
+    public async Task<bool> Write(IFileSystemManager.SpecialFolder folder, string filePath, byte[] file,
+        CancellationToken cancellationToken = default)
+    {
+        var basePath = GetSpecialFolderDirectory(folder);
+        if (string.IsNullOrWhiteSpace(basePath))
+            return false;
+
+        filePath = Path.Combine(basePath, filePath);
+        if (string.IsNullOrWhiteSpace(filePath))
+            return false;
+
+        await File.WriteAllBytesAsync(filePath, file, cancellationToken);
+        return true;
+    }
+
     private string? GetSpecialFolderDirectory(IFileSystemManager.SpecialFolder folder)
     {
         return folder switch
@@ -23,32 +51,5 @@ internal class FileSystemManager : IFileSystemManager
 
             _ => null
         };
-    }
-
-    public async Task<byte[]?> Read(IFileSystemManager.SpecialFolder folder, string filePath, CancellationToken cancellationToken = default)
-    {
-        var basePath = GetSpecialFolderDirectory(folder);
-        if (string.IsNullOrWhiteSpace(basePath))
-            return null;
-
-        filePath = Path.Combine(basePath, filePath);
-        if (string.IsNullOrWhiteSpace(filePath))
-            return null;
-
-        return File.Exists(filePath) ? await File.ReadAllBytesAsync(filePath, cancellationToken) : null;
-    }
-
-    public async Task<bool> Write(IFileSystemManager.SpecialFolder folder, string filePath, byte[] file, CancellationToken cancellationToken = default)
-    {
-        var basePath = GetSpecialFolderDirectory(folder);
-        if (string.IsNullOrWhiteSpace(basePath))
-            return false;
-
-        filePath = Path.Combine(basePath, filePath);
-        if (string.IsNullOrWhiteSpace(filePath))
-            return false;
-
-        await File.WriteAllBytesAsync(filePath, file, cancellationToken);
-        return true;
     }
 }

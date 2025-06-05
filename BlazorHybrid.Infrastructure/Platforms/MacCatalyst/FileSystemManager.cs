@@ -26,7 +26,8 @@ internal class FileSystemManager : IFileSystemManager
         };
     }
 
-    public async Task<byte[]?> Read(IFileSystemManager.SpecialFolder folder, string filePath, CancellationToken cancellationToken = default)
+    public async Task<byte[]?> Read(IFileSystemManager.SpecialFolder folder, string filePath,
+        CancellationToken cancellationToken = default)
     {
         var basePath = GetSpecialFolderDirectory(folder);
         if (string.IsNullOrWhiteSpace(basePath))
@@ -39,7 +40,8 @@ internal class FileSystemManager : IFileSystemManager
         return await File.ReadAllBytesAsync(fullPath, cancellationToken);
     }
 
-    public async Task<bool> Write(IFileSystemManager.SpecialFolder folder, string filePath, byte[] file, CancellationToken cancellationToken = default)
+    public async Task<bool> Write(IFileSystemManager.SpecialFolder folder, string filePath, byte[] file,
+        CancellationToken cancellationToken = default)
     {
         var basePath = GetSpecialFolderDirectory(folder);
         if (string.IsNullOrWhiteSpace(basePath))

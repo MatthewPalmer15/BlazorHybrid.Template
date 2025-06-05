@@ -7,9 +7,9 @@ public interface IFileSystemManager
         Documents,
         Downloads,
         Pictures,
-        Videos,
+        Videos
     }
 
-    Task<byte[]?> Read(IFileSystemManager.SpecialFolder folder, string filePath, CancellationToken cancellationToken = default);
-    Task<bool> Write(IFileSystemManager.SpecialFolder folder, string filePath, byte[] file, CancellationToken cancellationToken = default);
+    Task<byte[]?> Read(SpecialFolder folder, string filePath, CancellationToken cancellationToken = default);
+    Task<bool> Write(SpecialFolder folder, string filePath, byte[] file, CancellationToken cancellationToken = default);
 }

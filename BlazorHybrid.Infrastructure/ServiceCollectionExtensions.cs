@@ -1,8 +1,10 @@
-﻿using BlazorHybrid.Infrastructure.Encryption;
-using BlazorHybrid.Infrastructure.Services.Caching;
-using BlazorHybrid.Infrastructure.Services.Csv;
-using BlazorHybrid.Infrastructure.Services.Notification;
+﻿using BlazorHybrid.Infrastructure.Services.Serialization;
 using BlazorHybrid.Infrastructure.Services;
+using BlazorHybrid.Infrastructure.Services.Csv;
+using BlazorHybrid.Infrastructure.Services.Toast;
+using BlazorHybrid.Infrastructure.Services.Notification;
+using BlazorHybrid.Infrastructure.Encryption;
+using BlazorHybrid.Infrastructure.Services.Caching;
 
 #if ANDROID
 using BlazorHybrid.Infrastructure.Platforms.Android;
@@ -34,6 +36,9 @@ public static class ServiceCollectionExtensions
         services.AddMemoryCache();
         services.AddScoped<ICacheManager, CacheManager>();
 
+        services.AddScoped<IToastManager, ToastManager>();
+        services.AddScoped<IJsonSerializer, JsonSerializer>();
+        services.AddScoped<IXmlSerializer, XmlSerializer>();
 
 
 #if ANDROID

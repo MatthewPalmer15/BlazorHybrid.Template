@@ -1,10 +1,10 @@
-﻿using BlazorHybrid.Application.Configuration.Models;
+﻿using BlazorHybrid.Application.System.Models;
 using BlazorHybrid.Database;
 using FluentValidation;
 using MediatR;
 using Microsoft.EntityFrameworkCore;
 
-namespace BlazorHybrid.Application.Configuration.Queries;
+namespace BlazorHybrid.Application.System.Queries;
 
 public class GetSettingByKeyQuery : IRequest<GetSettingByKeyResult?>
 {

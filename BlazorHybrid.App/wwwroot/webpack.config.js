@@ -1,11 +1,19 @@
 ﻿const path = require('path');
 const MiniCssExtractPlugin = require('mini-css-extract-plugin');
+const CopyWebpackPlugin = require('copy-webpack-plugin');
+const TerserPlugin = require('terser-webpack-plugin');
 
 module.exports = {
-    entry: './scripts/main.ts',
+    entry: {
+        'components/modal': './scripts/components/modal.ts',
+        'pages/transactions/edit': './scripts/pages/transactions/edit.ts',
+        'pages/home': './scripts/pages/home.ts',
+        'main': './scripts/main.ts',
+    },
     output: {
-        filename: 'bundle.js',
+        filename: '[name].js',
         path: path.resolve(__dirname, 'dist'),
+        clean: true,
     },
     module: {
         rules: [
@@ -24,13 +32,12 @@ module.exports = {
                 ],
             },
             {
-                test: /\.css$/,
-                use: [
-                    MiniCssExtractPlugin.loader,
-                    'css-loader',
-                    'postcss-loader',
-                ],
-            },
+                test: /\.(ttf|woff2?|eot|otf)$/,
+                type: 'asset/resource',
+                generator: {
+                    filename: 'fonts/[name][ext]'
+                }
+            }
         ],
     },
     resolve: {
@@ -38,7 +45,47 @@ module.exports = {
     },
     plugins: [
         new MiniCssExtractPlugin({
-            filename: 'bundle.css',
+            filename: '[name].css',
+        }),
+        new CopyWebpackPlugin({
+            patterns: [
+                {
+                    from: path.resolve(__dirname, 'scripts/libs/vanta.waves.min.js'),
+                    to: path.resolve(__dirname, 'dist/libs/vanta.waves.min.js')
+                },
+                {
+                    from: path.resolve(__dirname, 'scripts/libs/three.min.js'),
+                    to: path.resolve(__dirname, 'dist/libs/three.min.js')
+                }
+            ]
         }),
     ],
+    mode: 'production',
+    optimization: {
+        minimize: true,
+        minimizer: [
+            new TerserPlugin({
+                extractComments: false, // disables .LICENSE.txt files
+            }),
+        ],
+    }
+    //optimization: {
+    //    splitChunks: {
+    //        chunks: 'all',
+    //        minSize: 0,   
+    //        cacheGroups: {
+    //            defaultVendors: {
+    //                test: /[\\/]node_modules[\\/]/,
+    //                name: 'vendors',
+    //                chunks: 'all',
+    //            },
+    //            common: {
+    //                name: 'common',
+    //                minChunks: 2,
+    //                chunks: 'all',
+    //                reuseExistingChunk: true,
+    //            },
+    //        },
+    //    },
+    //}
 };

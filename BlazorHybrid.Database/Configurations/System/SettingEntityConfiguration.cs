@@ -1,8 +1,8 @@
-﻿using BlazorHybrid.Database.Entities.Configuration;
+﻿using BlazorHybrid.Database.Entities.System;
 using Microsoft.EntityFrameworkCore;
 using Microsoft.EntityFrameworkCore.Metadata.Builders;
 
-namespace BlazorHybrid.Database.Configurations.Configuration;
+namespace BlazorHybrid.Database.Configurations.System;
 
 internal class SettingEntityConfiguration : IEntityTypeConfiguration<Setting>
 {

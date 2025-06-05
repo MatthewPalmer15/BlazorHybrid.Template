@@ -6,44 +6,69 @@ namespace BlazorHybrid.Infrastructure.Platforms.iOS;
 
 internal class NotificationEngine : INotificationEngine
 {
-    public async Task Send(string title, string message)
+    private NotificationPermission _permission => new()
+    {
+        AskPermission = true,
+        IOS = new iOSNotificationPermission
+        {
+            NotificationAuthorization = iOSAuthorizationOptions.Alert,
+            LocationAuthorization = iOSLocationAuthorization.No
+        }
+    };
+
+    public async Task<bool> Send(SendNotificationRequest request, CancellationToken cancellationToken = default)
     {
         if (!LocalNotificationCenter.Current.IsSupported)
-            return;
+            return false;
 
-
-        if (!await LocalNotificationCenter.Current.AreNotificationsEnabled(new NotificationPermission
+        if (!await LocalNotificationCenter.Current.AreNotificationsEnabled(_permission))
         {
-            AskPermission = true,
-            IOS = new iOSNotificationPermission { NotificationAuthorization = iOSAuthorizationOptions.Alert, LocationAuthorization = iOSLocationAuthorization.No }
-        }))
-        {
-            var test = await LocalNotificationCenter.Current.RequestNotificationPermission(new NotificationPermission
-            {
-                AskPermission = true,
-                IOS = new iOSNotificationPermission { NotificationAuthorization = iOSAuthorizationOptions.Alert, LocationAuthorization = iOSLocationAuthorization.No }
-            });
+            if (!await LocalNotificationCenter.Current.RequestNotificationPermission(_permission))
+                return false;
         }
 
-        var notification = new Plugin.LocalNotification.NotificationRequest
+        var notification = new NotificationRequest
         {
-            NotificationId = 100,
-            Title = "Recurring Alert",
-            Description = "This will repeat!",
-            Schedule = new NotificationRequestSchedule
-            {
-                NotifyTime = DateTime.Now.AddSeconds(10),
-                NotifyRepeatInterval = TimeSpan.FromMinutes(1), // required to be 1min or more.
-                RepeatType = NotificationRepeat.TimeInterval,
-            }
+            NotificationId = request.NotificationId,
+            Title = request.Title,
+            Subtitle = request.SubTitle ?? "",
+            Description = request.Message,
+            Silent = request.Silent
         };
 
-        var success = await LocalNotificationCenter.Current.Show(notification);
+        if (request.Schedule != null)
+        {
+            notification.Schedule = new NotificationRequestSchedule { NotifyTime = request.Schedule.ScheduleDateTime };
+
+            if (request.Schedule.Recurring && request.Schedule.RecurringRepeat.HasValue)
+            {
+                notification.Schedule.RepeatType = request.Schedule.RecurringRepeat.Value switch
+                {
+                    SendNotificationRequest.ScheduleRequest.NotificationRepeat.Daily => NotificationRepeat.Daily,
+                    SendNotificationRequest.ScheduleRequest.NotificationRepeat.Weekly => NotificationRepeat.Weekly,
+                    SendNotificationRequest.ScheduleRequest.NotificationRepeat.TimeInterval => NotificationRepeat
+                        .TimeInterval,
+                    _ => NotificationRepeat.No
+                };
+
+                if (notification.Schedule.RepeatType == NotificationRepeat.TimeInterval &&
+                    request.Schedule.RecurringTimeInterval.HasValue)
+                    notification.Schedule.NotifyRepeatInterval = request.Schedule.RecurringTimeInterval;
+
+                if (request.Schedule.RecurringEndDateTime.HasValue)
+                    notification.Schedule.NotifyAutoCancelTime = request.Schedule.RecurringEndDateTime.Value;
+            }
+            else
+            {
+                notification.Schedule.RepeatType = NotificationRepeat.No;
+            }
+        }
+
+        return await LocalNotificationCenter.Current.Show(notification);
     }
 
     public void Cancel(int notificationId)
     {
         LocalNotificationCenter.Current.Cancel(notificationId);
     }
-
 }

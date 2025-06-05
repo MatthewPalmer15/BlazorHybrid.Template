@@ -1,4 +1,4 @@
-﻿namespace BlazorHybrid.Database.Entities.Configuration;
+﻿namespace BlazorHybrid.Database.Entities.System;
 
 public class Setting : BaseEntity<Guid>
 {
