@@ -17,13 +17,18 @@ jobs:
       - name: Setup .NET
         uses: actions/setup-dotnet@v4
         with:
-          dotnet-version: '9.0.x' # adjust based on your project
+          dotnet-version: '9.0.x'
+
+      - name: Install MAUI and Windows workloads
+        run: |
+          dotnet workload install maui windowsdesktop
+          dotnet workload restore
 
       - name: Restore dependencies
-        run: dotnet restore
+        run: dotnet restore --runtime win-x64
 
-      - name: Build .NET project
-        run: dotnet build --configuration Release --no-restore
+      - name: Build .NET project (no trimming logs)
+        run: dotnet build --configuration Release --runtime win-x64 --no-restore /p:CI=true /p:PublishTrimmed=false
 
   build-webpack:
     name: Build Webpack
@@ -71,6 +76,5 @@ jobs:
       - name: Checkout code
         uses: actions/checkout@v4
 
-      # Add your deploy steps here, for example:
       - name: Deploy to GitHub Pages / FTP / Azure / etc.
         run: echo "Add deployment logic here"
