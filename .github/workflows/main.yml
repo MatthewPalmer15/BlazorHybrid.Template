@@ -8,32 +8,29 @@ on:
 
 jobs:
   build-dotnet:
-    name: Build CSharp (.NET MAUI)
+    name: ✅ Build .NET 9 App
     runs-on: windows-latest
     steps:
       - name: Checkout code
         uses: actions/checkout@v4
 
-      - name: Setup .NET
+      - name: Setup .NET 9 SDK
         uses: actions/setup-dotnet@v4
         with:
           dotnet-version: '9.0.300'
 
-      - name: Install MAUI and Windows workloads
+      - name: Install required workloads
         run: |
           dotnet workload install maui windowsdesktop
-          dotnet workload restore
 
-      - name: Restore dependencies
-        run: dotnet restore --runtime win-x64
-
-      - name: Build .NET project (no trimming logs)
-        run: dotnet build --configuration Release --runtime win-x64 --no-restore /p:CI=true /p:PublishTrimmed=false
+      - name: Build solution (CI-safe)
+        run: |
+          dotnet restore --runtime win-x64 /p:RuntimeFrameworkVersion=9.0.0
+          dotnet build --configuration Release --runtime win-x64 --no-restore /p:RuntimeFrameworkVersion=9.0.0
 
   build-webpack:
-    name: Build Webpack
+    name: ✅ Build Frontend (Webpack)
     runs-on: ubuntu-latest
-    needs: build-dotnet
     steps:
       - name: Checkout code
         uses: actions/checkout@v4
@@ -45,21 +42,21 @@ jobs:
 
       - name: Install dependencies
         run: npm install
-        working-directory: ./YourFrontendDirectory
+        working-directory: ./BlazorHybrid.App/wwwroot
 
-      - name: Build Webpack
+      - name: Build frontend
         run: npm run build
-        working-directory: ./YourFrontendDirectory
+        working-directory: ./BlazorHybrid.App/wwwroot
 
   test:
-    name: Run Tests
+    name: ✅ Run Tests
     runs-on: windows-latest
-    needs: [build-dotnet]
+    needs: [build-dotnet, build-webpack]
     steps:
       - name: Checkout code
         uses: actions/checkout@v4
 
-      - name: Setup .NET
+      - name: Setup .NET 9 SDK
         uses: actions/setup-dotnet@v4
         with:
           dotnet-version: '9.0.300'
