@@ -8,7 +8,7 @@ on:
 
 jobs:
   build-dotnet:
-    name: ✅ Build .NET 9 App (Fast)
+    name: ✅ Build .NET 9 App (Windows Only)
     runs-on: windows-latest
     steps:
       - name: Checkout code
@@ -22,16 +22,20 @@ jobs:
       - name: Install required workloads
         run: dotnet workload install maui
 
-      - name: Restore dependencies (for Windows x64 only)
-        run: dotnet restore --runtime win-x64 /p:UseSystemRuntimeGraph=true
+      - name: Restore Windows-only
+        run: |
+          dotnet restore BlazorHybrid.Template.sln ^
+            --runtime win-x64 ^
+            /p:TargetFramework=net9.0-windows10.0.19041.0 ^
+            /p:UseSystemRuntimeGraph=true
 
-      - name: Build solution (Fast mode)
+      - name: Build Windows-only
         run: |
           dotnet build BlazorHybrid.Template.sln ^
             --configuration Release ^
             --runtime win-x64 ^
             --no-restore ^
-            /p:UseSystemRuntimeGraph=true ^
+            /p:TargetFramework=net9.0-windows10.0.19041.0 ^
             /p:RunAOTCompilation=false ^
             /p:PublishTrimmed=false ^
             /p:ContinuousIntegrationBuild=true
