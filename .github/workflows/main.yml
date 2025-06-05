@@ -8,7 +8,7 @@ on:
 
 jobs:
   build-dotnet:
-    name: ✅ Build .NET 9 App
+    name: ✅ Build .NET 9 App (Fast)
     runs-on: windows-latest
     steps:
       - name: Checkout code
@@ -22,12 +22,20 @@ jobs:
       - name: Install required workloads
         run: dotnet workload install maui
 
-      - name: Restore (CI-safe)
-        run: dotnet restore /p:UseSystemRuntimeGraph=true
+      - name: Restore dependencies (for Windows x64 only)
+        run: dotnet restore --runtime win-x64 /p:UseSystemRuntimeGraph=true
 
-      - name: Build solution (CI-safe)
-        run: dotnet build --configuration Release --no-restore /p:UseSystemRuntimeGraph=true
-
+      - name: Build solution (Fast mode)
+        run: |
+          dotnet build BlazorHybrid.Template.sln ^
+            --configuration Release ^
+            --runtime win-x64 ^
+            --no-restore ^
+            /p:UseSystemRuntimeGraph=true ^
+            /p:RunAOTCompilation=false ^
+            /p:PublishTrimmed=false ^
+            /p:ContinuousIntegrationBuild=true
+          
   build-webpack:
     name: ✅ Build Frontend (Webpack)
     runs-on: ubuntu-latest
