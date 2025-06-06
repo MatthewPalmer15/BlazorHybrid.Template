@@ -69,4 +69,5 @@ jobs:
           dotnet-version: '9.0.300'
 
       - name: Run tests
-        run: dotnet test --no-restore --verbosity normal
+        run: dotnet test BlazorHybrid.Template.sln --runtime win-x64 --no-restore --verbosity normal
+
