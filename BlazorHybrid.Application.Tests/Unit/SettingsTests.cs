@@ -2,10 +2,10 @@
 using BlazorHybrid.Application.Tests.Mocking;
 using BlazorHybrid.Database;
 
-namespace BlazorHybrid.Application.Tests;
+namespace BlazorHybrid.Application.Tests.Unit;
 
 [TestClass]
-public class Settings
+public class SettingsTests
 {
     private ApplicationDbContext _context;
     private SaveSettingCommand.Handler _handler;

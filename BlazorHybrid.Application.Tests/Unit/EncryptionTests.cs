@@ -1,7 +1,7 @@
 ﻿using BlazorHybrid.Database;
 using BlazorHybrid.Infrastructure.Encryption;
 
-namespace BlazorHybrid.Application.Tests.Encryption;
+namespace BlazorHybrid.Application.Tests.Unit;
 
 [TestClass]
 public class EncryptionTests
