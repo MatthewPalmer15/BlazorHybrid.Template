@@ -30,9 +30,10 @@ jobs:
 
       - name: Restore Windows-only
         run: dotnet restore BlazorHybrid.Template.sln --runtime win-x64 /p:TargetFramework=net9.0-windows10.0.19041.0 /p:UseSystemRuntimeGraph=true
+        
+      - name: Build Windows MAUI App
+        run: dotnet build BlazorHybrid.App/BlazorHybrid.App.csproj --configuration Release --runtime win-x64 --no-restore /p:TargetFramework=net9.0-windows10.0.19041.0 /p:RunAOTCompilation=false /p:PublishTrimmed=false /p:ContinuousIntegrationBuild=true
 
-      - name: Build Windows-only
-        run: dotnet build BlazorHybrid.Template.sln --configuration Release --no-restore /p:TargetFramework=net9.0-windows10.0.19041.0 /p:RunAOTCompilation=false /p:PublishTrimmed=false /p:ContinuousIntegrationBuild=true
           
   build-webpack:
     name: ✅ Build Frontend (Webpack)
