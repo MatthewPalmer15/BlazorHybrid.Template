@@ -66,8 +66,8 @@ public class SaveSettingCommand : IRequest<BaseResponse>
             CancellationToken cancellationToken = default)
         {
             return await (from s in context.Settings
-                where !s.Deleted && s.Id == request.Id
-                select s).FirstOrDefaultAsync(cancellationToken);
+                          where !s.Deleted && s.Id == request.Id
+                          select s).FirstOrDefaultAsync(cancellationToken);
         }
     }
 
@@ -76,7 +76,7 @@ public class SaveSettingCommand : IRequest<BaseResponse>
         public Validator()
         {
             RuleFor(x => x.Key)
-                .NotNull().WithMessage("Key cannot be null or empty");
+                .NotEmpty().WithMessage("Key cannot be null or empty");
         }
     }
 }
