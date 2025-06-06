@@ -7,36 +7,42 @@ on:
     branches: [ main ]
 
 jobs:
-  build-dotnet:
-    name: ✅ Build .NET 9 App (Windows Only)
+  build-backend:
+    name: Build Backend
     runs-on: windows-latest
     steps:
       - name: Checkout code
         uses: actions/checkout@v4
 
-      - name: Setup .NET 9 SDK
+      - name: Setup .NET
         uses: actions/setup-dotnet@v4
         with:
           dotnet-version: '9.0.300'
 
       - name: Cache .NET workloads
-        uses: actions/cache@v4
-        with:
-          path: ~/.dotnet
-          key: dotnet-workloads-${{ runner.os }}-${{ hashFiles('**/*.csproj') }}
+            uses: actions/cache@v4
+            with:
+              path: |
+                ~/.dotnet
+                ~/.nuget/packages
+                ~/.templateengine
+                C:\Program Files\dotnet\packs
+              key: dotnet-workloads-${{ runner.os }}-${{ hashFiles('**/*.csproj') }}
+              restore-keys: |
+                dotnet-workloads-${{ runner.os }}-
 
       - name: Install required workloads
-        run: dotnet workload install maui
+        run: dotnet workload install maui --skip-sign-check --source https://api.nuget.org/v3/index.json
 
-      - name: Restore Windows-only
+      - name: Restore
         run: dotnet restore BlazorHybrid.Template.sln --runtime win-x64 /p:TargetFramework=net9.0-windows10.0.19041.0 /p:UseSystemRuntimeGraph=true
         
-      - name: Build Windows MAUI App
+      - name: Build
         run: dotnet build BlazorHybrid.App/BlazorHybrid.App.csproj --configuration Release --runtime win-x64 --no-restore /p:TargetFramework=net9.0-windows10.0.19041.0 /p:RunAOTCompilation=false /p:PublishTrimmed=false /p:ContinuousIntegrationBuild=true
 
           
-  build-webpack:
-    name: ✅ Build Frontend (Webpack)
+  build-frontend:
+    name: Build Frontend
     runs-on: ubuntu-latest
     steps:
       - name: Checkout code
@@ -51,23 +57,23 @@ jobs:
         run: npm install
         working-directory: ./BlazorHybrid.App/wwwroot
 
-      - name: Build frontend
+      - name: Build Frontend
         run: npm run build
         working-directory: ./BlazorHybrid.App/wwwroot
 
   test:
-    name: ✅ Run Tests
+    name: Run Tests
     runs-on: windows-latest
     needs: [build-dotnet, build-webpack]
     steps:
       - name: Checkout code
         uses: actions/checkout@v4
 
-      - name: Setup .NET 9 SDK
+      - name: Setup .NET
         uses: actions/setup-dotnet@v4
         with:
           dotnet-version: '9.0.300'
 
       - name: Run tests
-        run: dotnet test BlazorHybrid.Template.sln --runtime win-x64 --no-restore --verbosity normal
+        run: dotnet test BlazorHybrid.Template.sln --runtime win-x64 --no-restore --verbosity normal /p:TargetFramework=net9.0-windows10.0.19041.0
 
