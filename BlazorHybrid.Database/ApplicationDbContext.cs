@@ -11,7 +11,7 @@ namespace BlazorHybrid.Database;
 /// <summary>
 ///     Athena DB Context without ASP.NET Identity
 /// </summary>
-public class ApplicationDbContext(IEncryptionService encryptionService) : DbContext, IDbContext
+public class ApplicationDbContext(DbContextOptions<ApplicationDbContext> options, IEncryptionService encryptionService) : DbContext(options), IDbContext
 {
     public DbSet<Setting> Settings { get; set; }
 
