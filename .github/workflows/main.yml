@@ -22,14 +22,14 @@ jobs:
       - name: Cache .NET workloads
         uses: actions/cache@v4
         with:
-        path: |
-          ~/.dotnet
-          ~/.nuget/packages
-          ~/.templateengine
-          C:\Program Files\dotnet\packs
-        key: dotnet-workloads-${{ runner.os }}-${{ hashFiles('**/*.csproj') }}
-        restore-keys: |
-          dotnet-workloads-${{ runner.os }}-
+          path: |
+            ~/.dotnet
+            ~/.nuget/packages
+            ~/.templateengine
+            C:\Program Files\dotnet\packs
+          key: dotnet-workloads-${{ runner.os }}-${{ hashFiles('**/*.csproj') }}
+          restore-keys: |
+            dotnet-workloads-${{ runner.os }}-
 
       - name: Install required workloads
         run: dotnet workload install maui --skip-sign-check --source https://api.nuget.org/v3/index.json
