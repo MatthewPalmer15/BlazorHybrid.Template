@@ -64,7 +64,7 @@ jobs:
   test:
     name: Run Tests
     runs-on: windows-latest
-    needs: [build-dotnet, build-webpack]
+    needs: [build-backend, build-frontend]
     steps:
       - name: Checkout code
         uses: actions/checkout@v4
